@@ -1,12 +1,15 @@
 # 🎓 DropGuard: Student Dropout Early Warning & AI-Assisted Counseling Decision Support System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=flat-square&logo=render&logoColor=white)](https://dropguard-emmj.onrender.com)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![SHAP](https://img.shields.io/badge/XAI-SHAP%20TreeExplainer-FF3621?style=flat-square)](https://github.com/shap/shap)
 [![Google Gemini](https://img.shields.io/badge/GenAI-Gemini%201.5%20Flash-4285F4?style=flat-square&logo=google)](https://ai.google.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Frontend-TailwindCSS%20%7C%20Chart.js-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![TailwindCSS](https://img.shields.io/badge/Frontend-TailwindCSS%20%7C%20Lucide%20Icons-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](#-license)
+
+> **🌐 Live Deployment:** **[https://dropguard-emmj.onrender.com](https://dropguard-emmj.onrender.com)** *(Hosted on Render — initial cold start may take ~30–60s)*
 
 > **DropGuard** is an institutional decision support platform that combines **tabular machine learning (92.42% holdout accuracy)**, **local Explainable AI (SHAP TreeExplainer)**, and **Generative AI (Gemini REST client with zero-failure fallback)** into a unified, privacy-conscious dashboard for academic advisors and university administrators.
 
@@ -54,7 +57,7 @@ DropGuard follows a **Contract-First, Decoupled Architecture**. All components c
                                     │ Preprocessing Pipeline
                                     ▼
          ┌──────────────────────────────────────────────────────┐
-         │ 233 Encoded Features (StandardScaler + OneHotEncoder)│
+         │ 244 Encoded Features (StandardScaler + OneHotEncoder)│
          └──────────────────────────┬───────────────────────────┘
                                     │
                                     ▼
@@ -106,7 +109,7 @@ Raw Features (37)
 ├── Categorical (10) ──► OneHotEncoder (handle_unknown='ignore')
 └── Binary Flags (8) ──► Identity Passthrough (0 / 1)
                      ▼
-             Total Dimensions = 233 Features
+             Total Dimensions = 244 Features (+1 Target_Dropout = 245 cols)
 ```
 
 ---
@@ -123,7 +126,7 @@ Three candidate algorithms were evaluated on an identical stratified $80/20$ tra
 
 ### Production Model Configuration
 * **Algorithm:** `RandomForestClassifier` (Scikit-Learn)
-* **Hyperparameters:** `n_estimators=200`, `max_depth=14`, `min_samples_split=5`, `class_weight='balanced'`, `random_state=42`.
+* **Hyperparameters:** `n_estimators=200`, `max_depth=14`, `class_weight='balanced'`, `random_state=42`, `n_jobs=-1`.
 * **Serialization:** Exported to compressed artifacts in `ml_engine/model.pkl` along with feature column mappings.
 
 ---
@@ -157,7 +160,7 @@ In production (`ml_engine/predict.py`), the explainer extracts the student's top
 The counseling recommendation engine (`counseling_engine/advisor.py`) bridges data science and student care. It ingests student demographic indicators, academic progress, and SHAP risk drivers to generate structured, restorative counseling briefs.
 
 ### Dual-Engine High Availability
-1. **Primary Provider:** Google Gemini 1.5 Flash accessed via direct REST API calls. Latency $<1.5\text{s}$, temperature $0.3$ (for factual consistency and minimized hallucination).
+1. **Primary Provider:** Google Gemini 1.5 Flash accessed via direct REST API calls. Latency $<1.5\text{s}$, temperature $0.4$ (for factual consistency and minimized hallucination).
 2. **Autonomous Fallback Engine:** Built-in heuristic expert system that automatically generates verified counseling memos when API limits are reached, the system is offline, or no API key is provided.
 
 ### Prompt Guardrails & Restorative Tone Rules
@@ -183,7 +186,7 @@ The counseling recommendation engine (`counseling_engine/advisor.py`) bridges da
 
 ## 💻 Full-Stack Dashboard Experience
 
-The interface is built with a **Linear-style, neo-brutalist aesthetic** featuring high contrast, clean typography (Inter), and sub-second UI interactions:
+The interface is built with a **Linear-style, neo-brutalist aesthetic** featuring high contrast, TailwindCSS + Lucide Icons, and sub-second UI interactions across four views (`Home`, `Students`, `Model Stats`, and `Counseling`):
 * **Interactive Cohort Table:** Live search, status filters (All, High, Medium, Low), and click-to-sort headers for GPA, Risk, and Name.
 * **Animated SVG Radial Risk Gauge:** Color-coded dial (Green $<35\%$, Yellow $35-64\%$, Red $\ge 65\%$) with smooth transition animations.
 * **Dynamic SHAP Factor Breakdown:** Visual attribution horizontal bars that reveal exact feature impacts.
@@ -201,8 +204,9 @@ DropGuard/
 │   └── mock_students.json                   # 10 realistic test student profiles
 │
 ├── data/                                    # Dataset assets
+│   ├── download_dataset.py                  # UCI #697 dataset downloader
 │   ├── student_data.csv                     # Raw UCI #697 dataset (4,424 records)
-│   └── preprocessed_student_data.csv        # Cleaned & encoded cohort (3,630 rows x 233 cols)
+│   └── preprocessed_student_data.csv        # Cleaned & encoded cohort (3,630 rows x 245 cols)
 │
 ├── ml_engine/                               # Machine Learning & Explainable AI
 │   ├── 01_eda_and_training.ipynb            # Jupyter notebook with EDA & hyperparameter tuning
@@ -330,6 +334,14 @@ The UI can run completely offline for design reviews:
 
 ---
 
+### Live Deployment (Render)
+DropGuard is deployed and accessible online at:
+* **URL:** **[https://dropguard-emmj.onrender.com](https://dropguard-emmj.onrender.com)**
+* **Start Command:** `uvicorn server.main:app --host 0.0.0.0 --port $PORT`
+* *(Note: On Render's free tier, the service spins down after inactivity and may take ~30–60 seconds to wake up on the first request.)*
+
+---
+
 ## 📡 REST API Reference
 
 The FastAPI service exposes clean REST endpoints:
@@ -338,10 +350,11 @@ The FastAPI service exposes clean REST endpoints:
 `GET /api/health`
 ```json
 {
-  "status": "healthy",
-  "model_loaded": true,
-  "gemini_api_configured": true,
-  "timestamp": "2026-11-18T13:50:00Z"
+  "status": "online",
+  "system": "DropGuard Early Warning Core",
+  "ml_engine": "RandomForest (200 trees, balanced, AUC 0.9711)",
+  "shap_explainer": "SHAP TreeExplainer active",
+  "counseling_engine": "Gemini GenAI / Expert Fallback Active"
 }
 ```
 
@@ -356,35 +369,51 @@ Returns an array of student profiles matching `contracts/student_schema.json`.
 ```json
 {
   "student_id": "STU-001",
-  "risk_score": 0.82,
-  "risk_level": "High",
-  "top_factors": [
-    "Completed only 1 of 6 registered credits in Semester 2",
-    "Tuition fees currently overdue",
-    "First semester grade average below 9.5/20"
-  ],
-  "confidence": 0.94
+  "prediction": {
+    "risk_score": 0.82,
+    "risk_level": "High",
+    "top_risk_factors": [
+      "Low 2nd semester approved modules (1 units)",
+      "Overdue tuition fees flagged",
+      "Low 1st semester grade point (4.8/10)"
+    ]
+  },
+  "counseling_memo": {
+    "summary": "Alex is experiencing significant academic deceleration compounded by an active tuition hold, leading to an elevated attrition probability.",
+    "action_items": [
+      "Connect with Student Financial Services before Friday regarding installment payment options.",
+      "Schedule an academic review with the STEM Learning Center for Calculus II peer tutoring.",
+      "Confirm degree roadmap milestone check-in with faculty advisor."
+    ],
+    "meeting_talking_points": [
+      "Begin with an open inquiry regarding personal or financial pressures affecting recent terms.",
+      "Present emergency bursar micro-grant alternatives to clear registration holds.",
+      "Collaboratively adjust semester course load to prevent burnout."
+    ]
+  }
 }
 ```
 
 ### 4. Synthesize Counseling Recommendations
 `POST /api/counsel`
-* **Request Body:** Student profile object + computed risk prediction.
+* **Request Body:** Student profile object + optional `top_risk_factors` and `regen_counter`.
 * **Response Body:**
 ```json
 {
   "student_id": "STU-001",
-  "summary": "Alex is experiencing significant academic deceleration compounded by an active tuition hold, leading to an elevated attrition probability.",
-  "action_items": [
-    "Connect with Student Financial Services before Friday regarding installment payment options.",
-    "Schedule an academic review with the STEM Learning Center for Calculus II peer tutoring.",
-    "Confirm degree roadmap milestone check-in with faculty advisor."
-  ],
-  "meeting_talking_points": [
-    "Begin with an open inquiry regarding personal or financial pressures affecting recent terms.",
-    "Present emergency bursar micro-grant alternatives to clear registration holds.",
-    "Collaboratively adjust semester course load to prevent burnout."
-  ]
+  "counseling_memo": {
+    "summary": "Alex is experiencing significant academic deceleration compounded by an active tuition hold, leading to an elevated attrition probability.",
+    "action_items": [
+      "Connect with Student Financial Services before Friday regarding installment payment options.",
+      "Schedule an academic review with the STEM Learning Center for Calculus II peer tutoring.",
+      "Confirm degree roadmap milestone check-in with faculty advisor."
+    ],
+    "meeting_talking_points": [
+      "Begin with an open inquiry regarding personal or financial pressures affecting recent terms.",
+      "Present emergency bursar micro-grant alternatives to clear registration holds.",
+      "Collaboratively adjust semester course load to prevent burnout."
+    ]
+  }
 }
 ```
 
@@ -400,4 +429,4 @@ Returns an array of student profiles matching `contracts/student_schema.json`.
 ---
 
 ## 📄 License
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
+This project is licensed under the **MIT License**.
