@@ -42,10 +42,16 @@ keys.json
 *.parquet
 *.csv
 
-# Blueprint documentation and generator
+# Blueprint documentation, presentations, and IEEE paper (local only)
 DropGuard_Work_Division_and_Architecture.pdf
+Member1_Complete_Work_and_Handover_Dossier.pdf
 generate_blueprint_pdf.py
 *.pdf
+paper/
+*Presentation*
+*PPT_Content*
+counseling_engine/day7_presentation_*
+counseling_engine/presentation_deck_2members.html
 
 # Operating System & IDEs
 .DS_Store
