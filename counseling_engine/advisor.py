@@ -120,7 +120,7 @@ def generate_expert_fallback_memo(student_profile: dict, top_risk_factors: list,
     # Analyze risk drivers from strings
     factor_text = " ".join(top_risk_factors).lower()
     has_attendance_issue = (
-        attendance < 70.0
+        attendance < 75.0
         or "absence" in factor_text
         or "attendance" in factor_text
         or "unexcused" in factor_text
@@ -133,7 +133,7 @@ def generate_expert_fallback_memo(student_profile: dict, top_risk_factors: list,
         or "installment" in factor_text
     )
     has_academic_failure = (
-        gpa < 9.5
+        gpa < 5.0
         or "fail" in factor_text
         or "exam" in factor_text
         or "prerequisite" in factor_text

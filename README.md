@@ -8,7 +8,7 @@
 [![TailwindCSS](https://img.shields.io/badge/Frontend-TailwindCSS%20%7C%20Chart.js-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-> **DropGuard** is an institutional decision support platform that combines **tabular machine learning (92.98% accuracy)**, **local Explainable AI (SHAP TreeExplainer)**, and **Generative AI (Gemini 1.5 Flash with zero-failure fallback)** into a unified, privacy-conscious dashboard for academic advisors and university administrators.
+> **DropGuard** is an institutional decision support platform that combines **tabular machine learning (92.42% holdout accuracy)**, **local Explainable AI (SHAP TreeExplainer)**, and **Generative AI (Gemini REST client with zero-failure fallback)** into a unified, privacy-conscious dashboard for academic advisors and university administrators.
 
 ---
 
@@ -20,12 +20,11 @@
 5. [Explainable AI (SHAP Interpretability)](#-explainable-ai-shap-interpretability)
 6. [Generative AI Counseling Engine](#-generative-ai-counseling-engine)
 7. [Full-Stack Dashboard Experience](#-full-stack-dashboard-experience)
-8. [Team Work Division (50/50 & 3-Member Formats)](#-team-work-division)
-9. [Repository Directory Structure](#-repository-directory-structure)
-10. [Verification & Test Matrix](#-verification--test-matrix)
-11. [Quickstart & Installation Guide](#-quickstart--installation-guide)
-12. [REST API Reference](#-rest-api-reference)
-13. [Ethical Considerations & Privacy Guardrails](#-ethical-considerations--privacy-guardrails)
+8. [Repository Directory Structure](#-repository-directory-structure)
+9. [Verification & Test Matrix](#-verification--test-matrix)
+10. [Quickstart & Installation Guide](#-quickstart--installation-guide)
+11. [REST API Reference](#-rest-api-reference)
+12. [Ethical Considerations & Privacy Guardrails](#-ethical-considerations--privacy-guardrails)
 
 ---
 
@@ -61,7 +60,7 @@ DropGuard follows a **Contract-First, Decoupled Architecture**. All components c
                                     ▼
        ┌──────────────────────────────────────────────────────────┐
        │     Random Forest Classifier (200 Trees, Depth 14)       │
-       │         92.98% Accuracy  │  0.9711 ROC-AUC Area         │
+       │         92.42% Accuracy  │  0.9692 ROC-AUC Area         │
        └────────────────────────────┬─────────────────────────────┘
                                     │
                   ┌─────────────────┴─────────────────┐
@@ -118,9 +117,9 @@ Three candidate algorithms were evaluated on an identical stratified $80/20$ tra
 
 | Machine Learning Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | Inference Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Random Forest (Production)** | **92.98%** | **91.17%** | **90.85%** | **91.01%** | **0.9711** | **14.2 ms** |
-| Logistic Regression (Baseline) | 92.01% | 90.48% | 89.26% | 89.86% | 0.9634 | 2.1 ms |
-| Gradient Boosting (XGBoost Alt) | 91.87% | 90.04% | 89.08% | 89.56% | 0.9650 | 18.6 ms |
+| **Random Forest (Production)** | **92.42%** | **91.94%** | **88.38%** | **90.13%** | **0.9692** | **42.7 ms** |
+| Logistic Regression (Baseline) | 92.01% | 86.69% | 94.01% | 90.20% | 0.9753 | 6.5 ms |
+| Gradient Boosting (Alt) | 92.29% | 91.01% | 89.08% | 90.04% | 0.9744 | 7.3 ms |
 
 ### Production Model Configuration
 * **Algorithm:** `RandomForestClassifier` (Scikit-Learn)
@@ -193,52 +192,6 @@ The interface is built with a **Linear-style, neo-brutalist aesthetic** featurin
 
 ---
 
-## 👥 Team Work Division
-
-DropGuard's contract-first structure supports flexible team presentation formats.
-
-### Option A: 2-Member 50/50 Division (Recommended)
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                      MEMBER 1 (50% Project Scope)                      │
-│           Machine Learning, Data Engineering & Backend API             │
-├────────────────────────────────────────────────────────────────────────┤
-│ • Dataset acquisition & cohort cleaning (4,424 -> 3,630 records)       │
-│ • Sklearn pipeline: StandardScaler + OneHotEncoder -> 233 features     │
-│ • Model benchmarking (RF 92.98% vs LR 92.01% vs GBDT 91.87%)           │
-│ • Serialization of 200-tree production Random Forest (model.pkl)       │
-│ • SHAP TreeExplainer integration for sub-15ms local attribution        │
-│ • FastAPI server implementation (main.py, /api/predict, /api/students) │
-│ • Complete integration test harness (test_integration.py - 5/5 passed) │
-└────────────────────────────────────────────────────────────────────────┘
-                                    ▲
-                                    │ JSON Contract Data Exchange
-                                    ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                      MEMBER 2 (50% Project Scope)                      │
-│            Generative AI Engine & Full-Stack UI Dashboard              │
-├────────────────────────────────────────────────────────────────────────┤
-│ • Counselor prompt engineering (prompts/counselor_prompt.txt)          │
-│ • Gemini 1.5 Flash REST client + autonomous expert fallback engine     │
-│ • Edge case validation suite (counseling_engine/test_edge_cases.py)    │
-│ • Linear-style responsive web UI (HTML5, TailwindCSS, Chart.js)        │
-│ • Animated SVG radial risk gauge & SHAP attribution bar charts         │
-│ • Interactive "What-If" scenario simulator & PDF memo export modal     │
-│ • Complete UI state management & mock dataset alignment                │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-### Option B: 3-Member Traditional Division
-
-| Member | Role | Owned Modules | Key Deliverables |
-| :--- | :--- | :--- | :--- |
-| **Member 1** | Machine Learning & Data Pipeline | `data/`, `ml_engine/` | UCI preprocessing, 233-dim pipeline, RF model (92.98%), SHAP explainer |
-| **Member 2** | GenAI Counseling Engine | `counseling_engine/` | Counselor prompt, Gemini REST client, offline fallback, edge tests |
-| **Member 3** | UI & System Integration | `frontend/`, `server/` | Web dashboard, SVG gauge, What-If simulator, FastAPI endpoints |
-
----
-
 ## 📂 Repository Directory Structure
 
 ```text
@@ -267,7 +220,6 @@ DropGuard/
 │   ├── test_edge_cases.py                   # Stress testing for missing fields and boundary scores
 │   ├── verify_llm_connection.py             # Rapid connectivity probe for Gemini API
 │   ├── sample_counseling_notes.md           # Curated deliverable containing synthesized memos
-│   ├── day7_presentation_deck.html          # Interactive slide presentation
 │   └── requirements_ai.txt                  # AI dependencies (google-generativeai, requests)
 │
 ├── frontend/                                # Modern Responsive Web Application
@@ -287,7 +239,6 @@ DropGuard/
 ├── run_project.py                           # Automatic Python-based launcher
 ├── start_app.bat                            # Windows one-click batch launcher
 ├── requirements.txt                         # Complete consolidated project dependencies
-├── DropGuard_2Member_50_50_Presentation_Deck.md # Presentation slides content
 └── README.md                                # Comprehensive repository documentation
 ```
 
